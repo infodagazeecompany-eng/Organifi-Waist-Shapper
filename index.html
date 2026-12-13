@@ -594,7 +594,7 @@ var RECENT_ORDERS=[
  document.getElementById('toastX').onclick=function(){stop=true;t.classList.remove('show')};
  function next(){if(stop||!RECENT_ORDERS.length)return;var o=RECENT_ORDERS[i++%RECENT_ORDERS.length];
   var localDesign=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
-  tx.innerHTML='<b>'+esc(o.name)+'</b> from '+esc(o.city)+'<br>'+(localDesign?'Ordered: ':' order: ')+'<b>Waist Shaper Belt</b><br><small>'+esc(o.ago||'')+(localDesign?'':' · <span style="color:#1f8a4c;font-weight:700">Sample</span>')+'</small>';
+  tx.innerHTML='<b>Waist Shaper Belt</b><br>Cash on Delivery Available<br><small>All over Pakistan</small>';
   t.classList.add('show');setTimeout(function(){t.classList.remove('show');setTimeout(next,10000)},4500)}
  setTimeout(next,3000);
 })();
