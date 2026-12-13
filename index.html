@@ -344,7 +344,7 @@ header.site{background:#fff;backdrop-filter:none}.stock,.viewers span,.stock .fi
 @media(prefers-reduced-motion:reduce){#stockCard.stock #stockNum.flash,.pinfo .viewers #viewCount.flash{animation:none!important}}
 </style><style>
 #order .warn{font-size:13px;line-height:1.6;padding:11px 12px;margin-bottom:17px}#order .warn strong{display:inline-block;font-size:14px;margin-bottom:3px}.pinfo .rating a{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;padding:8px 13px;border:1px solid var(--rose);border-radius:8px;background:var(--blush-2);text-decoration:none;min-height:36px}.pinfo .rating a:hover,.pinfo .rating a:focus-visible{background:var(--blush)}#reviews{scroll-margin-top:80px}
-</style></head>
+</style><style>.field-error{display:block;color:#b42318;font-size:12px;font-weight:600;line-height:1.45;margin:5px 0 8px}.field-error[hidden]{display:none}.obox [aria-invalid="true"]{border-color:#b42318!important}</style><style>#orderError:not([hidden]){background:#fff0ef;border:2px solid #b42318;border-radius:10px;padding:12px;font-size:14px;line-height:1.6;margin:10px 0;scroll-margin:85px}.obox label:has([aria-invalid="true"]){color:#b42318}.obox .field-error{font-size:13px}</style></head>
 <body>
 
 
@@ -388,7 +388,7 @@ header.site{background:#fff;backdrop-filter:none}.stock,.viewers span,.stock .fi
 
   <div class="obox" id="order">
    <div class="ohead"><span>📦</span><div><h2>Complete Your Order</h2><p>Cash on Delivery · Parcel milne par payment</p></div></div>
-   <form id="orderForm">
+   <form id="orderForm" novalidate>
     <div class="warn"><strong>⚠️ Complete Address Zaroor Likhein</strong><br>Meherbani karke apna poora aur sahi address likhein. Adhoora address hone par order cancel ho sakta hai.</div>
     <p class="lbl">Select Pack <small>+ Rs. 200 delivery</small></p>
     <div class="packs" role="radiogroup">
@@ -398,11 +398,12 @@ header.site{background:#fff;backdrop-filter:none}.stock,.viewers span,.stock .fi
     </div>
     <input name="product" type="hidden" value="Waist Shaper"/><input id="orderQuantity" name="quantity" type="hidden"/><input id="orderPrice" name="price" type="hidden"/><input id="orderTotal" name="total" type="hidden"/>
     <label>Waist Size
-     <select name="size" required><option disabled selected value="">Apna waist size chunein</option><option value="S (Waist 28-32)">S — Waist 28–32</option><option value="M (Waist 32-38)">M — Waist 32–38</option><option value="L (Waist 38-42)">L — Waist 38–42</option><option value="XL (Waist 42-46)">XL — Waist 42–46</option></select></label>
+     <select name="size" required><option disabled selected value="">Apna Size Select Karein</option><option value="S (Waist 28-32)">S — Waist 28–32</option><option value="M (Waist 32-38)">M — Waist 32–38</option><option value="L (Waist 38-42)">L — Waist 38–42</option><option value="XL (Waist 42-46)">XL — Waist 42–46</option></select></label>
     <div class="row2"><label>Full Name<input name="name" placeholder="Apna poora naam" required></label><label>Mobile Number<input name="phone" type="tel" placeholder="03XXXXXXXXX" required></label></div>
     <label>Complete Address<textarea name="address" placeholder="House No., Street No., Mohalla, Colony, Tehsil, District" required></textarea></label>
     <div class="row2"><label>Famous Place / Mashhoor Jagah<input name="landmark" placeholder="Masjid, School, Bank, Petrol Pump" required></label><label>City / Shehar<input name="city" placeholder="Apne shehar ka naam" required></label></div>
     <div class="summary"><div><span>Subtotal</span><strong id="summarySubtotal">Rs. 1,500</strong></div><div><span>Delivery Charges</span><strong>Rs. 200</strong></div><div class="tot"><span>Total</span><strong id="summaryTotal">Rs. 1,700</strong></div></div>
+    <p id="orderError" class="field-error" role="alert" hidden>Meherbani karke tamam zaroori fields fill karein.</p>
     <button class="submit shake" type="submit">Place Order — Cash on Delivery</button>
     <p class="safe">🔒 Aap ki maloomat sirf order ke liye istemal hogi.</p>
    </form>
@@ -628,7 +629,22 @@ try{localStorage.removeItem('wsLastOrder')}catch(e){}
 async function handleOrder(e){
  if(e) e.preventDefault();
  const form=document.getElementById('orderForm');
- if(form.reportValidity && !form.reportValidity()) return;
+ const messages={size:'Apna Size Select Karein',name:'Apna poora naam likhein',phone:'Apna mobile number likhein',address:'Apna poora address likhein',landmark:'Apne qareeb ki mashhoor jagah likhein',city:'Apne shehar ka naam likhein'};
+ let valid=true;
+ const missing=[];
+ form.querySelectorAll('[required]').forEach(function(field){
+  const label=field.closest('label');
+  let error=label.querySelector('.field-error');
+  if(!field.value.trim() || !field.validity.valid){
+   valid=false;
+   missing.push(messages[field.name] || "Yeh field fill karein");
+   if(!error){error=document.createElement('span');error.className='field-error';error.setAttribute('role','alert');label.appendChild(error);}
+   error.textContent=messages[field.name] || 'Yeh field fill karein';
+   field.setAttribute('aria-invalid','true');
+  }else{if(error)error.remove();field.removeAttribute('aria-invalid');}
+ });
+ if(!valid){const notice=document.getElementById('orderError');notice.textContent='⚠️ '+missing.join(' • ');notice.hidden=false;notice.scrollIntoView({block:'center',behavior:'instant'});return;}
+ document.getElementById('orderError').hidden=true;
  if (waistOrderSubmitting) return;
  waistOrderSubmitting = true;
  const data=Object.fromEntries(new FormData(form).entries());
@@ -696,7 +712,9 @@ async function handleOrder(e){
  },3000);
 }
 document.getElementById('orderForm').addEventListener('submit', handleOrder);
-document.querySelector('#orderForm .submit').addEventListener('click', handleOrder);
+function clearFieldError(e){const f=e.target;if(!f.matches('[required]') || !f.value.trim() || !f.validity.valid)return;f.removeAttribute('aria-invalid');const error=f.closest('label').querySelector('.field-error');if(error)error.remove();const notice=document.getElementById('orderError');const remaining=Array.from(f.form.querySelectorAll('.field-error')).filter(x=>x!==notice).map(x=>x.textContent);notice.hidden=!remaining.length;notice.textContent='⚠️ '+remaining.join(' • ');}
+document.getElementById('orderForm').addEventListener('input',clearFieldError);
+document.getElementById('orderForm').addEventListener('change',clearFieldError);
 (document.getElementById('backHome')||document.createElement('a')).addEventListener('click',function(e){
  e.preventDefault();
  ['.ticker','header.site','main','footer.site','#mbar','#totop','#progress'].forEach(function(s){var el=document.querySelector(s);if(el)el.style.display=''});
