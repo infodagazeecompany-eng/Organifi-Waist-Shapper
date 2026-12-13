@@ -342,6 +342,8 @@ header.site{background:#fff;backdrop-filter:none}.stock,.viewers span,.stock .fi
 #stockCard.stock #stockNum.flash,.pinfo .viewers #viewCount.flash {animation:singleCounterPop .45s ease-in-out 1!important;}
 @keyframes singleCounterPop {0%,100%{transform:scale(1)}50%{transform:scale(1.32)}}
 @media(prefers-reduced-motion:reduce){#stockCard.stock #stockNum.flash,.pinfo .viewers #viewCount.flash{animation:none!important}}
+</style><style>
+#order .warn{font-size:13px;line-height:1.6;padding:11px 12px;margin-bottom:17px}#order .warn strong{display:inline-block;font-size:14px;margin-bottom:3px}.pinfo .rating a{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;padding:8px 13px;border:1px solid var(--rose);border-radius:8px;background:var(--blush-2);text-decoration:none;min-height:36px}.pinfo .rating a:hover,.pinfo .rating a:focus-visible{background:var(--blush)}#reviews{scroll-margin-top:80px}
 </style></head>
 <body>
 
@@ -387,13 +389,13 @@ header.site{background:#fff;backdrop-filter:none}.stock,.viewers span,.stock .fi
   <div class="obox" id="order">
    <div class="ohead"><span>📦</span><div><h2>Complete Your Order</h2><p>Cash on Delivery · Parcel milne par payment</p></div></div>
    <form id="orderForm">
+    <div class="warn"><strong>⚠️ Complete Address Zaroor Likhein</strong><br>Meherbani karke apna poora aur sahi address likhein. Adhoora address hone par order cancel ho sakta hai.</div>
     <p class="lbl">Select Pack <small>+ Rs. 200 delivery</small></p>
     <div class="packs" role="radiogroup">
      <label class="pack"><input type="radio" name="selectedDeal" value="1 Waist Shaper — Rs. 1,500" checked><span class="pn">Pack of 1</span><span class="pp">Rs. 1,500</span><span class="ps">1 Belt</span></label>
      <label class="pack"><span class="tag">MOST POPULAR</span><input type="radio" name="selectedDeal" value="2 Waist Shapers — Rs. 2,800"><span class="pn">Pack of 2</span><span class="pp">Rs. 2,800</span><span class="ps">Rs. 1,400 each</span></label>
      <label class="pack"><span class="tag">BEST VALUE</span><input type="radio" name="selectedDeal" value="3 Waist Shapers — Rs. 3,800"><span class="pn">Pack of 3</span><span class="pp">Rs. 3,800</span><span class="ps">Rs. 1,267 each</span></label>
     </div>
-    <div class="warn"><strong>⚠️ Complete Address:</strong> Meherbani karke poora address likhein. Adhoora address hone par order cancel ho sakta hai.</div>
     <input name="product" type="hidden" value="Waist Shaper"/><input id="orderQuantity" name="quantity" type="hidden"/><input id="orderPrice" name="price" type="hidden"/><input id="orderTotal" name="total" type="hidden"/>
     <label>Waist Size
      <select name="size" required><option disabled selected value="">Apna waist size chunein</option><option value="S (Waist 28-32)">S — Waist 28–32</option><option value="M (Waist 32-38)">M — Waist 32–38</option><option value="L (Waist 38-42)">L — Waist 38–42</option><option value="XL (Waist 42-46)">XL — Waist 42–46</option></select></label>
