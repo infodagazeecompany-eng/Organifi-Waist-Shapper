@@ -708,6 +708,6 @@ document.querySelector('#orderForm .submit').addEventListener('click', handleOrd
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#order"]');if(!a)return;e.preventDefault();document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'})});
 </script>
 <script>
-(function(){if(location.protocol==='file:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')return;var stock=document.querySelector('#stockNum');if(stock){var box=stock.closest('.stock');var parent=stock.parentElement.parentElement.parentElement;var label=Array.from(parent.querySelectorAll('span')).find(function(e){return e.textContent==='LIMITED STOCK'});if(label)label.textContent='LIMITED STOCK · PREVIEW';}var v=document.getElementById('viewCount');if(v&&v.parentNode)v.parentNode.appendChild(document.createTextNode(' (sample count)'));})();
+(function(){if(location.protocol==='file:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')return;var stock=document.querySelector('#stockNum');if(stock){var box=stock.closest('.stock');var parent=stock.parentElement.parentElement.parentElement;var label=Array.from(parent.querySelectorAll('span')).find(function(e){return e.textContent==='LIMITED STOCK'});if(label)label.textContent='LIMITED STOCK';}var v=document.getElementById('viewCount');if(v&&v.parentNode)v.parentNode.appendChild(document.createTextNode(''));})();
 </script></body>
 </html>
